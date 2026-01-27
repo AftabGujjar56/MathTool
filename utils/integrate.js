@@ -2,6 +2,8 @@ import { divide, simplify, toString } from "./fraction";
 
 export function integrate(terms) {
   return terms.map(term => {
+    console.log(term);
+    
     let steps = [];
 
     if (term.power === 0) {
@@ -17,12 +19,14 @@ export function integrate(terms) {
     steps.push(`Given term: ${toString(term.coeff)}x^${term.power}`);
 
     const newPower = term.power + 1;
-    steps.push(`Increase power: ${term.power} + 1 = ${newPower}`);
+    steps.push(`Increase power (n+1): ${term.power} + 1 = ${newPower}`);
+    steps.push(`Now we Have: x^${newPower}/${newPower}`)
 
     const newCoeff = divide(term.coeff, { num: newPower, den: 1 });
     const simplifiedCoeff = simplify(newCoeff);
+    steps.push(`Multiply the Cofficent: ${toString(term.coeff)}*x^${newPower}/${newPower}`)
 
-    steps.push(`Divide coefficient by new power: ${toString(term.coeff)} ÷ ${newPower} = ${toString(simplifiedCoeff)}`);
+    steps.push(`Divide coefficient : ${toString(term.coeff)} ÷ ${newPower} = ${toString(simplifiedCoeff)}`);
     steps.push(`Result: ${toString(simplifiedCoeff)}x^${newPower}`);
 
     return { coeff: simplifiedCoeff, power: newPower, steps };

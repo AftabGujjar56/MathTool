@@ -22,12 +22,14 @@ export function parseFunction(input) {
 
   const cleaned = normalizeInput(input).replace(/\s+/g, "");
   const terms = cleaned.match(/[+-]?[^+-]+/g) || [];
+  
 
   return terms.map(term => {
     if (term.includes("x")) {
       const [c, p] = term.split("x");
       return {
         coeff: parseFraction(c),
+        
         power: p?.startsWith("^") ? Number(p.slice(1)) : 1
       };
     }
